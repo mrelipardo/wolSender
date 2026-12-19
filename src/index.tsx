@@ -5,11 +5,12 @@ import {
   TextField,
   Field,
   Focusable,
-  staticClasses,
   DialogButton,
   showModal,
   ConfirmModal,
-} from "@decky/ui";
+} from "@decky/ui/dist/components";
+
+
 import {
   callable,
   definePlugin,
@@ -94,21 +95,21 @@ const DeviceModal: FC<{
         label="Device Name"
         value={name}
         onChange={(e) => setName(e.target.value)}
-        placeholder="My Computer"
+        description="My Computer"
       />
       
       <TextField
         label="MAC Address"
         value={mac}
         onChange={(e) => setMac(e.target.value)}
-        placeholder="AA:BB:CC:DD:EE:FF"
+        description="AA:BB:CC:DD:EE:FF"
       />
       
       <TextField
         label="IP Address"
         value={ip}
         onChange={(e) => setIp(e.target.value)}
-        placeholder="192.168.1.100"
+        description="192.168.1.100"
       />
 
       <div style={{ 
@@ -531,7 +532,7 @@ export default definePlugin(() => {
 
   return {
     name: "WOL Sender",
-    titleView: <div className={staticClasses.Title}>Wake-on-LAN Sender</div>,
+    titleView: <div>Wake-on-LAN Sender</div>,
     content: <Content />,
     icon: <FaPowerOff />,
     onDismount() {
